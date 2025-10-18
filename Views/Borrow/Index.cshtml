@@ -1,0 +1,38 @@
+﻿@model IEnumerable<LibraryMVC.Models.BorrowRecord>
+@{
+    ViewData["Title"] = "Borrow Records";
+}
+<h2>Borrow Records</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Borrow Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Fine</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Book.Title</td>
+                <td>@r.Member.Name</td>
+                <td>@r.BorrowDate.ToShortDateString()</td>
+                <td>@r.DueDate.ToShortDateString()</td>
+                <td>@(r.ReturnDate.HasValue? r.ReturnDate.Value.ToShortDateString() : "Not Returned")</td>
+                <td>₹@r.Fine</td>
+                <td>
+                    @if (!r.ReturnDate.HasValue)
+                    {
+                        <a asp-action="Return" asp-route-id="@r.Id" class="btn btn-sm btn-success">Return</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
